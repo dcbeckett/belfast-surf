@@ -709,29 +709,36 @@ function createModernBelfastAndMural(textures) {
   europa.position.set(62, 24, -660);
   group.add(europa);
 
-  // 4. Illuminated Belfast Cultural Mural Wall (Stage 5 right, angled toward surfer)
+  // 4. Illuminated Belfast Cultural Mural Wall (Stage 5 right, angled squarely toward approaching surfer!)
   const muralGroup = new THREE.Group();
-  muralGroup.position.set(46, 12, -718);
-  muralGroup.rotation.y = -0.35;
+  muralGroup.position.set(44, 13, -718);
+  muralGroup.rotation.y = 0.58;
   const wallBack = new THREE.Mesh(
     new THREE.BoxGeometry(2.5, 22, 46),
     new THREE.MeshStandardMaterial({ color: 0x2b2d33, roughness: 0.85 })
   );
   muralGroup.add(wallBack);
 
-  const muralArt = new THREE.Mesh(
-    new THREE.PlaneGeometry(44, 20),
-    new THREE.MeshStandardMaterial({
-      map: textures.belfastMural,
-      emissive: 0xffffff,
-      emissiveMap: textures.belfastMural,
-      emissiveIntensity: 0.22,
-      roughness: 0.65,
-    })
-  );
-  muralArt.position.set(-1.35, 0, 0);
-  muralArt.rotation.y = -Math.PI * 0.5;
-  muralGroup.add(muralArt);
+  const muralMat = new THREE.MeshStandardMaterial({
+    map: textures.belfastMural,
+    emissive: 0xffffff,
+    emissiveMap: textures.belfastMural,
+    emissiveIntensity: 0.38,
+    roughness: 0.55,
+  });
+
+  // Main face angled directly toward the surfer approaching from Stage 5 (+Z, -X)
+  const muralFront = new THREE.Mesh(new THREE.PlaneGeometry(44, 20), muralMat);
+  muralFront.position.set(-1.35, 0, 0);
+  muralFront.rotation.y = -Math.PI * 0.5;
+  muralGroup.add(muralFront);
+
+  // Back face as well so it still looks finished when viewed from Stage 6 / noclip
+  const muralBack = new THREE.Mesh(new THREE.PlaneGeometry(44, 20), muralMat);
+  muralBack.position.set(1.35, 0, 0);
+  muralBack.rotation.y = Math.PI * 0.5;
+  muralGroup.add(muralBack);
+
   group.add(muralGroup);
 
   return group;
