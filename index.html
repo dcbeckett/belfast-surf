@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>surf_belfast — Counter-Strike 3D Surf</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Subtle high-speed edge vignette -->
+  <div id="speed-vignette"></div>
+
+  <!-- Live Esports CS Surf HUD -->
+  <div id="hud">
+    <!-- Top Center: Timer, Stage & Split -->
+    <div id="top-bar">
+      <div class="hud-pill stage-pill">
+        <span class="label">MAP</span>
+        <span class="value accent">surf_belfast</span>
+        <span class="divider">|</span>
+        <span id="stage-badge" class="value">STAGE 1 / 6</span>
+      </div>
+      <div id="stage-name">Titanic Slipways &amp; H&amp;W Cranes</div>
+      <div id="timer-box">
+        <div id="timer-value">00:00.00</div>
+        <div id="timer-meta">
+          <span id="run-mode">FULL RUN</span>
+          <span id="pb-display">PB --:--.--</span>
+          <span id="split-delta"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Right: Live Status & Weather/Audio -->
+    <div id="top-right">
+      <div class="status-chip" id="mode-chip">⚡ Smooth Surf [V]</div>
+      <div class="status-chip" id="weather-chip">☀ Golden Hour [T]</div>
+      <div class="status-chip" id="ghost-chip">👻 Ghost: ON [G]</div>
+      <div class="status-chip" id="noclip-chip" style="display:none;">✈ NOCLIP [N]</div>
+    </div>
+
+    <!-- Center Crosshair -->
+    <div id="crosshair">
+      <div class="ch-line ch-top"></div>
+      <div class="ch-line ch-bottom"></div>
+      <div class="ch-line ch-left"></div>
+      <div class="ch-line ch-right"></div>
+      <div class="ch-dot"></div>
+    </div>
+
+    <!-- Center Notification Toast (Stage reached, PB, etc.) -->
+    <div id="toast"></div>
+
+    <!-- Top Left: Mobile Quick Action Buttons (shown on touch devices) -->
+    <div id="mobile-actions">
+      <button class="m-action-btn" id="m-pause" aria-label="Menu">☰</button>
+      <button class="m-action-btn" id="m-stage" aria-label="Reset Stage">↺ Stage</button>
+      <button class="m-action-btn" id="m-restart" aria-label="Restart Run">⟳ R</button>
+      <button class="m-action-btn" id="m-inspect" aria-label="Inspect Knife">✦</button>
+    </div>
+
+    <!-- Bottom Center: CS Surf Speedometer + Keypress Overlay -->
+    <div id="bottom-hud">
+      <div id="surf-state-tag">AIRBORNE</div>
+      <div id="speed-wrap">
+        <span id="speed-value">0</span>
+        <span id="speed-unit">u/s</span>
+        <span id="speed-trend"></span>
+      </div>
+      <div id="speed-bar-track">
+        <div id="speed-bar-fill"></div>
+      </div>
+
+      <div id="keys-and-sync">
+        <div id="keypress-grid">
+          <div class="key-empty"></div>
+          <div class="key-cap" id="key-w">W</div>
+          <div class="key-empty"></div>
+          <div class="key-cap" id="key-a">A</div>
+          <div class="key-cap" id="key-s">S</div>
+          <div class="key-cap" id="key-d">D</div>
+          <div class="key-cap key-space" id="key-space">SPACE</div>
+        </div>
+        <div id="sync-box">
+          <div class="sync-label">SYNC</div>
+          <div id="sync-value">100%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Touch Controls (shown automatically on touch devices or when enabled) -->
+    <div id="touch-controls">
+      <!-- Left thumb surf cluster (supports sliding finger across W / A / D) -->
+      <div id="touch-move-cluster">
+        <div class="touch-btn touch-w" data-key="KeyW">W</div>
+        <div class="touch-ad-row">
+          <div class="touch-btn touch-a" data-key="KeyA">◀ A</div>
+          <div class="touch-btn touch-d" data-key="KeyD">D ▶</div>
+        </div>
+      </div>
+
+      <!-- Right thumb jump / auto-bhop button -->
+      <div id="touch-jump-btn" class="touch-btn touch-jump">JUMP</div>
+      <div id="touch-look-hint">DRAG RIGHT SIDE TO AIM</div>
+    </div>
+
+    <!-- Bottom Left: Compact Hotkey Strip -->
+    <div id="hotkey-strip">
+      <span><b>R</b> Restart</span>
+      <span><b>B</b> Stage Reset</span>
+      <span><b>1-6</b> Stages</span>
+      <span><b>V</b> Mode</span>
+      <span><b>F</b> Inspect</span>
+      <span><b>N</b> Noclip</span>
+      <span><b>T</b> Weather</span>
+      <span><b>M</b> Audio</span>
+      <span><b>[ ]</b> Sens</span>
+    </div>
+  </div>
+
+  <!-- Title / Pause Overlay -->
+  <div id="overlay">
+    <div class="panel">
+      <div class="panel-header">
+        <div class="eyebrow">COUNTER-STRIKE 128-TICK BROWSER SURF</div>
+        <h1>surf_<span>belfast</span></h1>
+        <p class="subtitle">
+          Carve past <b>Titanic Belfast</b>, under <b>Samson &amp; Goliath</b>, across the <b>River Lagan</b>,
+          around <b>Albert Clock</b> &amp; <b>City Hall</b>, all the way up to <b>Cave Hill</b>.
+        </p>
+      </div>
+
+      <div class="how-to-grid">
+        <div class="tip-card">
+          <div class="tip-title">1. Boarding Ramps</div>
+          <p>Drop onto either side of a ramp. Hold <b>A</b> on a <b>right slope</b> or <b>D</b> on a <b>left slope</b> — in <b>Smooth Surf</b> mode, holding <b>W</b> also glides cleanly!</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-title">2. Steering &amp; Boost Rings</div>
+          <p>Look smoothly along the ramp &amp; aim toward the glowing <b>gold guide beacons</b> and <b>updraft boost rings</b> to soar between Belfast landmarks.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-title">3. Air Strafing &amp; Modes</div>
+          <p>Turn your mouse smoothly while holding <b>A/D</b> mid-air to curve. Press <b>V</b> anytime to switch between <b>Smooth Surf</b> and <b>Classic CS (Hardcore)</b>.</p>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <label class="control-item">
+          <span>Physics Mode (V)</span>
+          <select id="difficulty-select">
+            <option value="smooth">Smooth Surf (Accessible • Recommended)</option>
+            <option value="classic">Classic CS (Hardcore Source Physics)</option>
+          </select>
+        </label>
+        <label class="control-item">
+          <span>Mouse Sensitivity: <b id="sens-label">1.00</b></span>
+          <input id="sens-slider" type="range" min="0.25" max="3.0" step="0.05" value="1.0" />
+        </label>
+        <label class="control-item">
+          <span>Controls</span>
+          <select id="touch-select">
+            <option value="auto">Auto (PC Mouse / Phone Touch)</option>
+            <option value="on">Touch Controls Always ON</option>
+            <option value="off">PC Mouse &amp; Keyboard Only</option>
+          </select>
+        </label>
+        <label class="control-item">
+          <span>Weather / Sky (T)</span>
+          <select id="weather-select">
+            <option value="0">Golden Hour (Belfast Twilight)</option>
+            <option value="1">Belfast Drizzle (Overcast + Rain)</option>
+            <option value="2">Harbour Night (Illuminated)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="stage-jump-row">
+        <span class="jump-label">Quick Stage Practice:</span>
+        <button class="stage-btn" data-stage="1">1. Titanic &amp; H&amp;W</button>
+        <button class="stage-btn" data-stage="2">2. River Lagan</button>
+        <button class="stage-btn" data-stage="3">3. Albert Clock</button>
+        <button class="stage-btn" data-stage="4">4. City Hall</button>
+        <button class="stage-btn" data-stage="5">5. Victoria Sq</button>
+        <button class="stage-btn" data-stage="6">6. Cave Hill</button>
+      </div>
+
+      <div class="action-row">
+        <button id="play-btn" class="primary-btn">CLICK TO SURF</button>
+        <button id="restart-btn" class="secondary-btn">RESTART RUN (R)</button>
+      </div>
+
+      <div id="finish-banner" style="display:none;"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
