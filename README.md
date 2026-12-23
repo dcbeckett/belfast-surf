@@ -2,13 +2,14 @@
 
 A zero-build, 128-tick browser-based 3D Counter-Strike surf game set across a stylized **Belfast skyline**.
 
-## Belfast Landmarks & 6-Stage Course
-1. **Stage 1 — Titanic Slipways & H&W Cranes**: Launch beside the faceted silver hulls of **Titanic Belfast** and surf straight under the iconic yellow **Goliath** and **Samson** Harland & Wolff cranes.
-2. **Stage 2 — River Lagan & The Big Fish**: Carve S-curves over the Lagan past the ceramic mosaic **Salmon of Knowledge (The Big Fish)**, **Lagan Weir**, and **Obel Tower**.
-3. **Stage 3 — Albert Clock & Cathedral Quarter**: Bank around the leaning **Albert Memorial Clock Tower** beneath warm Cathedral Quarter festoon string lights.
-4. **Stage 4 — Belfast City Hall & Donegall Square**: Glide alongside the Portland limestone colonnade and verdigris green copper dome of **Belfast City Hall**.
-5. **Stage 5 — Victoria Square & Belfast Mural**: Build maximum speed past the illuminated glass **Victoria Square Dome**, **Europa Hotel**, and a Belfast cultural mural wall.
-6. **Stage 6 — Cave Hill & Napoleon's Nose**: Climb past **Belfast Castle** onto the summit finish overlook at **Napoleon's Nose**.
+## Belfast Landmarks & 6-Stage Downhill Descent
+Start high atop **Cave Hill (152m)** and build natural downhill momentum all the way down to sea level at **Titanic Quarter (4m)**:
+1. **Stage 1 — Cave Hill & Napoleon's Nose**: Launch from the summit plateau overlooking the entire Belfast valley and sweep past **Belfast Castle**.
+2. **Stage 2 — Victoria Square & Belfast Mural**: Carve past the illuminated glass **Victoria Square Dome**, **Europa Hotel**, and the Belfast cultural mural wall.
+3. **Stage 3 — Belfast City Hall & Donegall Square**: Glide alongside the Portland limestone colonnade and verdigris green copper dome of **Belfast City Hall**.
+4. **Stage 4 — Albert Clock & Cathedral Quarter**: Fly beneath warm Cathedral Quarter festoon string lights past the leaning **Albert Memorial Clock Tower**.
+5. **Stage 5 — River Lagan & The Big Fish**: Skim down toward the Lagan past the ceramic mosaic **Salmon of Knowledge (The Big Fish)**, **Lagan Weir**, and **Obel Tower**.
+6. **Stage 6 — Samson & Goliath → Titanic Quarter Finish**: Final sprint under the iconic yellow Harland & Wolff cranes onto the waterfront **Titanic Belfast** finish slipway.
 
 ## Controls
 ### Desktop (PC)

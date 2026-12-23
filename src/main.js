@@ -5,7 +5,7 @@ import { buildBelfastMap, STAGE_INFO, WEATHER_PRESETS } from './map.js';
 import { SurfAudio } from './audio.js';
 import { KnifeViewmodel } from './viewmodel.js';
 
-const PB_STORAGE_KEY = 'surf_belfast_pb_v1';
+const PB_STORAGE_KEY = 'surf_belfast_pb_v2';
 
 function formatTime(seconds) {
   if (!Number.isFinite(seconds) || seconds < 0) return '00:00.00';
@@ -319,6 +319,8 @@ function updateStageHUD() {
   elRunMode.textContent = state.practiceMode ? 'PRACTICE' : 'FULL RUN';
   elRunMode.classList.toggle('practice', state.practiceMode);
   elPbDisplay.textContent = pbData ? `PB ${formatTime(pbData.time)}` : 'PB --:--.--';
+  // Keep fall-respawn floor responsive to current downhill stage elevation!
+  physics.waterY = Math.max(world.waterY, info.deckY - 48);
 }
 
 function applyWeather(index) {
@@ -360,7 +362,7 @@ function restartFullRun(showMsg = true) {
   elSplitDelta.className = '';
   elFinishBanner.style.display = 'none';
   updateStageHUD();
-  if (showMsg) showToast('Titanic Quarter — Full Run Armed', 1.6);
+  if (showMsg) showToast("Cave Hill Summit — Full Downhill Run Armed", 1.6);
 }
 
 function teleportToStage(stageId, isPractice = true) {
@@ -400,12 +402,12 @@ function handleFinish() {
   finishBurst.trigger(physics.pos);
 
   if (state.practiceMode) {
-    const msg = `🏁 MAP COMPLETE — NAPOLEON'S NOSE! (Practice Mode • Press R for a Full Timed Run)`;
+    const msg = `🏁 MAP COMPLETE — TITANIC QUARTER! (Practice Mode • Press R for a Full Timed Run)`;
     showToast(msg, 6.0);
     elFinishBanner.textContent = msg;
     elFinishBanner.style.display = 'block';
     elStageBadge.textContent = 'FINISHED!';
-    elStageName.textContent = "Napoleon's Nose Overlook — Press R to Restart";
+    elStageName.textContent = 'Titanic Quarter Slipway — Press R to Restart';
     return;
   }
 
@@ -433,7 +435,7 @@ function handleFinish() {
   elFinishBanner.style.display = 'block';
   updateStageHUD();
   elStageBadge.textContent = 'FINISHED!';
-  elStageName.textContent = "Napoleon's Nose Overlook — Press R to Restart";
+  elStageName.textContent = 'Titanic Quarter Slipway — Press R to Restart';
 }
 
 function updateTouchMode() {
