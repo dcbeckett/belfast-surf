@@ -6,13 +6,13 @@ export const UNIT_SCALE = 40;
 export const DIFFICULTY_PRESETS = {
   smooth: {
     name: 'Smooth Surf (Accessible)',
-    gravity: 14.5,          // Floatier low-grav surf feel (more air time, forgiving arcs)
-    airAccel: 220.0,        // Ultra-responsive air steering
-    airSpeedCap: 1.55,      // Easy air-strafe curve & quick recovery
-    jumpVelocity: 8.1,
-    rampHoldAssist: true,   // Gentle stability & W-friendly gliding on ramps
+    gravity: 16.0,          // Crisp yet forgiving surf gravity
+    airAccel: 195.0,        // Responsive air-strafing for big diagonal transfers
+    airSpeedCap: 1.32,      // Strong air-strafe curve without feeling floaty
+    jumpVelocity: 7.9,
+    rampHoldAssist: true,   // W-friendly & subtle ramp stability (you still steer angles!)
     forgivingNose: true,    // Deflects grazing hits on ramp front edge up onto the slope
-    rampSpeedBoost: 2.2,    // Gentle downhill flow boost while surfing
+    rampSpeedBoost: 1.6,    // Gentle momentum aid on downhill ramps
   },
   classic: {
     name: 'Classic CS (Hardcore)',
@@ -348,13 +348,13 @@ export class SurfPhysics {
           } else if (this.vel.y > 0.6) {
             this.vel.y -= 2.5 * dt;
           }
-          // Smoothly align horizontal velocity along the ramp's forward direction when riding smoothly
+          // Subtle alignment along ramp so you still steer angles & launches yourself
           const horizSpd = Math.hypot(this.vel.x, this.vel.z);
           if (horizSpd > 3.0) {
             const rfLen = Math.hypot(_rampFwd.x, _rampFwd.z) || 1;
             const targetVx = (_rampFwd.x / rfLen) * horizSpd;
             const targetVz = (_rampFwd.z / rfLen) * horizSpd;
-            const blend = Math.min(1, 2.2 * dt);
+            const blend = Math.min(1, 0.9 * dt);
             this.vel.x += (targetVx - this.vel.x) * blend;
             this.vel.z += (targetVz - this.vel.z) * blend;
           }

@@ -1,54 +1,54 @@
 import * as THREE from '../vendor/three.module.js';
 import { createRampCollider, createBoxCollider } from './physics.js';
 
-// Strictly downhill Belfast descent: Cave Hill (152m) -> City Centre -> River Lagan -> Titanic Quarter (4m)!
+// Escalating downhill Belfast descent: Cave Hill (162m) -> City Centre -> River Lagan -> Titanic Quarter (4m)!
 export const STAGE_INFO = [
   {
     id: 1,
     name: "Cave Hill & Napoleon's Nose",
-    spawn: new THREE.Vector3(0, 152.15, 2),
-    yaw: 0,
-    deckY: 152,
+    spawn: new THREE.Vector3(0, 162.15, 2),
+    yaw: 0.12,
+    deckY: 162,
     accent: '#f4d35e',
   },
   {
     id: 2,
     name: 'Victoria Square & Belfast Mural',
-    spawn: new THREE.Vector3(6, 124.15, -134),
-    yaw: 0.04,
-    deckY: 124,
+    spawn: new THREE.Vector3(12, 134.15, -152),
+    yaw: 0.22,
+    deckY: 134,
     accent: '#ff7b54',
   },
   {
     id: 3,
-    name: 'Belfast City Hall & Donegall Sq',
-    spawn: new THREE.Vector3(10, 96.15, -274),
-    yaw: 0.05,
-    deckY: 96,
+    name: 'Belfast City Hall — Big-Air Launch',
+    spawn: new THREE.Vector3(11, 104.15, -314),
+    yaw: 0.14,
+    deckY: 104,
     accent: '#45e0a8',
   },
   {
     id: 4,
-    name: 'Albert Clock & Cathedral Quarter',
-    spawn: new THREE.Vector3(10, 68.15, -414),
-    yaw: 0.06,
-    deckY: 68,
+    name: 'Albert Clock — Technical Switchback',
+    spawn: new THREE.Vector3(9, 74.15, -496),
+    yaw: -0.18,
+    deckY: 74,
     accent: '#ff9f43',
   },
   {
     id: 5,
-    name: 'River Lagan & The Big Fish',
-    spawn: new THREE.Vector3(8, 40.15, -554),
-    yaw: 0.05,
-    deckY: 40,
+    name: 'River Lagan & The Big Fish Double-Gap',
+    spawn: new THREE.Vector3(11, 41.15, -654),
+    yaw: 0.22,
+    deckY: 41,
     accent: '#38d9f5',
   },
   {
     id: 6,
-    name: 'Samson & Goliath — Titanic Quarter',
-    spawn: new THREE.Vector3(6, 16.15, -694),
-    yaw: 0.0,
-    deckY: 16,
+    name: 'Samson & Goliath — Final Gauntlet',
+    spawn: new THREE.Vector3(9, 14.15, -854),
+    yaw: 0.20,
+    deckY: 14,
     accent: '#f4b81b',
   },
 ];
@@ -258,14 +258,13 @@ function createCaveHillAndCastle(textures) {
 
   // Massive Cave Hill escarpment cradling the Stage 1 summit start (behind & flanking you!)
   const ridgeBlocks = [
-    { x: -120, y: 125, z: 30, rx: 105, ry: 90, rz: 95, mat: hillGreen },
-    { x: 0, y: 112, z: 75, rx: 120, ry: 96, rz: 82, mat: basaltCliff }, // Napoleon's Nose backdrop crag
-    { x: 115, y: 120, z: 25, rx: 100, ry: 85, rz: 90, mat: hillGreen },
-    // Wooded green slopes stepping down alongside Stages 1 & 2
-    { x: -78, y: 98, z: -65, rx: 64, ry: 55, rz: 90, mat: hillGreen },
-    { x: 84, y: 92, z: -75, rx: 64, ry: 52, rz: 90, mat: hillGreen },
-    { x: -86, y: 62, z: -175, rx: 62, ry: 48, rz: 88, mat: hillGreen },
-    { x: 92, y: 58, z: -185, rx: 62, ry: 46, rz: 88, mat: hillGreen },
+    { x: -120, y: 135, z: 32, rx: 105, ry: 90, rz: 95, mat: hillGreen },
+    { x: 0, y: 122, z: 75, rx: 120, ry: 96, rz: 82, mat: basaltCliff },
+    { x: 115, y: 130, z: 25, rx: 100, ry: 85, rz: 90, mat: hillGreen },
+    { x: -82, y: 108, z: -72, rx: 64, ry: 55, rz: 95, mat: hillGreen },
+    { x: 88, y: 102, z: -80, rx: 64, ry: 52, rz: 95, mat: hillGreen },
+    { x: -92, y: 74, z: -200, rx: 62, ry: 48, rz: 92, mat: hillGreen },
+    { x: 96, y: 70, z: -210, rx: 62, ry: 46, rz: 92, mat: hillGreen },
   ];
 
   ridgeBlocks.forEach((b) => {
@@ -278,7 +277,7 @@ function createCaveHillAndCastle(textures) {
 
   // Belfast Castle (Scottish Baronial sandstone castle perched on Cave Hill's left slope overlooking Stage 1!)
   const castle = new THREE.Group();
-  castle.position.set(-42, 134, -68);
+  castle.position.set(-44, 144, -74);
   castle.rotation.y = 0.45;
 
   const terrace = new THREE.Mesh(new THREE.BoxGeometry(36, 34, 28), basaltCliff);
@@ -314,9 +313,9 @@ function createCaveHillAndCastle(textures) {
 function createVictoriaAndMural(textures) {
   const group = new THREE.Group();
 
-  // 1. Victoria Square Glass Dome (Stage 2 left, rising on terraced city block right beside Ramp 2A)
+  // 1. Victoria Square Glass Dome (Stage 2 left, rising on terraced city block right beside Ramp 2A/2B)
   const vsGroup = new THREE.Group();
-  vsGroup.position.set(-38, 84, -184);
+  vsGroup.position.set(-48, 92, -216);
   const vsBase = new THREE.Mesh(
     new THREE.CylinderGeometry(20, 22, 32, 20),
     new THREE.MeshStandardMaterial({ map: textures.limestone, roughness: 0.7 })
@@ -352,12 +351,12 @@ function createVictoriaAndMural(textures) {
     new THREE.BoxGeometry(20, 74, 30),
     new THREE.MeshStandardMaterial({ color: 0x1e2c42, roughness: 0.5, metalness: 0.4 })
   );
-  europa.position.set(60, 95, -172);
+  europa.position.set(62, 102, -198);
   group.add(europa);
 
   // 3. Illuminated Belfast Cultural Mural Wall (Stage 2 right, angled squarely toward approaching surfer!)
   const muralGroup = new THREE.Group();
-  muralGroup.position.set(42, 108, -238);
+  muralGroup.position.set(42, 114, -278);
   muralGroup.rotation.y = 0.56;
   const wallBack = new THREE.Mesh(
     new THREE.BoxGeometry(2.5, 24, 48),
@@ -393,8 +392,8 @@ function createVictoriaAndMural(textures) {
  */
 function createCityHall(textures) {
   const group = new THREE.Group();
-  // Positioned so you surf directly past its grand green copper dome at y ≈ 78..100!
-  group.position.set(-42, 42, -352);
+  // Positioned so you soar right past its grand green copper dome on the Stage 3 Big-Air jump!
+  group.position.set(-48, 48, -425);
 
   const stoneMat = new THREE.MeshStandardMaterial({
     map: textures.limestone,
@@ -475,9 +474,9 @@ function createCityHall(textures) {
 function createAlbertClockAndCathedralQuarter(textures) {
   const group = new THREE.Group();
 
-  // Albert Memorial Clock Tower (glowing clock dials right at surfer height y ≈ 60!)
+  // Albert Memorial Clock Tower (glowing clock dials right inside the Stage 4 switchback!)
   const clock = new THREE.Group();
-  clock.position.set(-22, 22, -492);
+  clock.position.set(-32, 26, -592);
   clock.rotation.z = -0.045; // Famous Belfast lean!
 
   const stoneMat = new THREE.MeshStandardMaterial({ map: textures.sandstone, roughness: 0.82 });
@@ -530,10 +529,10 @@ function createAlbertClockAndCathedralQuarter(textures) {
   const wireMat = new THREE.LineBasicMaterial({ color: 0x1a1a1a });
 
   const buildings = [
-    { x: -34, y: 42, z: -454, w: 18, h: 48, d: 30 },
-    { x: 40, y: 42, z: -458, w: 20, h: 48, d: 34 },
-    { x: 40, y: 34, z: -504, w: 20, h: 46, d: 34 },
-    { x: -36, y: 30, z: -530, w: 20, h: 42, d: 28 },
+    { x: -46, y: 46, z: -545, w: 18, h: 52, d: 30 },
+    { x: 46, y: 46, z: -555, w: 20, h: 52, d: 34 },
+    { x: 46, y: 38, z: -618, w: 20, h: 48, d: 34 },
+    { x: -46, y: 34, z: -648, w: 20, h: 44, d: 28 },
   ];
   buildings.forEach((b) => {
     const mesh = new THREE.Mesh(new THREE.BoxGeometry(b.w, b.h, b.d), brickMat);
@@ -544,13 +543,13 @@ function createAlbertClockAndCathedralQuarter(textures) {
     group.add(roof);
   });
 
-  // Festoon string lights stepping down with the ramps!
+  // Festoon string lights stepping down with the Stage 4 switchback!
   const festoons = [
-    { z: -446, y: 74 },
-    { z: -468, y: 69 },
-    { z: -492, y: 63 },
-    { z: -516, y: 58 },
-    { z: -536, y: 54 },
+    { z: -545, y: 80 },
+    { z: -572, y: 74 },
+    { z: -600, y: 67 },
+    { z: -628, y: 62 },
+    { z: -658, y: 58 },
   ];
   festoons.forEach(({ z, y: baseY }) => {
     const pts = [];
@@ -582,8 +581,8 @@ function createBigFishAndObel(textures) {
 
   // 1. The Big Fish (Salmon of Knowledge) on Donegall Quay promontory — head facing surfer (+Z), flared tail at -Z!
   const fish = new THREE.Group();
-  fish.position.set(-25, 16, -636);
-  fish.rotation.y = 0.55;
+  fish.position.set(-34, 18, -782);
+  fish.rotation.y = 0.58;
 
   const fishMat = new THREE.MeshStandardMaterial({
     map: textures.bigFishMosaic,
@@ -649,18 +648,18 @@ function createBigFishAndObel(textures) {
     roughness: 0.18,
   });
   const obel = new THREE.Mesh(new THREE.BoxGeometry(18, 92, 24), glassMat);
-  obel.position.set(54, 40, -618);
+  obel.position.set(58, 40, -762);
   group.add(obel);
 
   // 3. Lagan Weir crossing below Stage 5
   const quayMat = new THREE.MeshStandardMaterial({ color: 0x383e47, roughness: 0.9 });
-  for (let x = -42; x <= 52; x += 18) {
+  for (let x = -46; x <= 56; x += 18) {
     const pier = new THREE.Mesh(new THREE.BoxGeometry(3.5, 10, 9), quayMat);
-    pier.position.set(x, -3, -648);
+    pier.position.set(x, -3, -795);
     group.add(pier);
   }
-  const weirDeck = new THREE.Mesh(new THREE.BoxGeometry(108, 1.6, 5), quayMat);
-  weirDeck.position.set(6, 0.5, -648);
+  const weirDeck = new THREE.Mesh(new THREE.BoxGeometry(116, 1.6, 5), quayMat);
+  weirDeck.position.set(6, 0.5, -795);
   group.add(weirDeck);
 
   return group;
@@ -738,13 +737,13 @@ function createHWCranesAndTitanic(textures) {
     return crane;
   };
 
-  // Samson & Goliath framing your blistering final descent into Titanic Quarter!
-  group.add(makeCrane(6, -742, 92, 96, 0.04, 'Samson'));
-  group.add(makeCrane(6, -804, 88, 86, -0.04, 'Goliath'));
+  // Samson & Goliath framing your final Stage 6 slalom & slingshot into Titanic Quarter!
+  group.add(makeCrane(2, -932, 98, 98, 0.08, 'Samson'));
+  group.add(makeCrane(10, -1012, 94, 88, -0.08, 'Goliath'));
 
   // --- Titanic Belfast (shimmering 4-prow silver hull monument framing the Finish Slipway!) ---
   const titanic = new THREE.Group();
-  titanic.position.set(-44, -4, -858);
+  titanic.position.set(-46, -4, -1072);
 
   const hullMat = new THREE.MeshStandardMaterial({
     map: textures.titanicHull,
@@ -799,20 +798,20 @@ function createCityBackdrop(textures) {
   const brickMat = new THREE.MeshStandardMaterial({ map: textures.belfastBrick, roughness: 0.85 });
   const quayMat = new THREE.MeshStandardMaterial({ color: 0x383e47, roughness: 0.9 });
 
-  const leftQuay = new THREE.Mesh(new THREE.BoxGeometry(58, 6, 980), quayMat);
-  leftQuay.position.set(-76, -5.5, -460);
+  const leftQuay = new THREE.Mesh(new THREE.BoxGeometry(58, 6, 1260), quayMat);
+  leftQuay.position.set(-86, -5.5, -560);
   group.add(leftQuay);
 
-  const rightQuay = new THREE.Mesh(new THREE.BoxGeometry(58, 6, 980), quayMat);
-  rightQuay.position.set(86, -5.5, -460);
+  const rightQuay = new THREE.Mesh(new THREE.BoxGeometry(58, 6, 1260), quayMat);
+  rightQuay.position.set(96, -5.5, -560);
   group.add(rightQuay);
 
   // Scattered Belfast skyline terraces stepping gently down from hills to harbour
   const fillerCoords = [
-    [-70, -280, 24, 52, 34], [78, -285, 24, 54, 34],
-    [-72, -395, 24, 42, 32], [80, -390, 26, 44, 34],
-    [-70, -565, 22, 26, 30], [78, -560, 24, 28, 32],
-    [-74, -715, 24, 20, 32], [82, -710, 24, 22, 34],
+    [-82, -330, 24, 52, 34], [88, -335, 24, 54, 34],
+    [-84, -475, 24, 42, 32], [90, -470, 26, 44, 34],
+    [-82, -700, 22, 26, 30], [88, -695, 24, 28, 32],
+    [-84, -885, 24, 20, 32], [92, -880, 24, 22, 34],
   ];
   fillerCoords.forEach(([x, z, w, h, d]) => {
     const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), brickMat);
@@ -948,6 +947,23 @@ export function buildBelfastMap(scene, textures) {
     scene.add(mesh);
   };
 
+  /**
+   * Place a ramp by its exact FRONT RIDGE ENTRY point (entryX, entryY, entryZ)
+   * so angled/yawed ramps always align precisely with platforms and air-strafe exits!
+   */
+  const addRampFromEntry = (
+    { entry, yaw = 0, pitch = 0, length = 48, halfWidth = 7.2, height = 8.2, side = 'both', id = '' },
+    style = 'gold',
+    edgeColor = 0xf4b81b
+  ) => {
+    const quat = new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch, yaw, 0, 'YXZ'));
+    // In local space, the front top ridge sits at (ridgeX, height, +length/2)
+    const ridgeX = side === 'right' ? -0.35 : side === 'left' ? 0.35 : 0;
+    const localEntry = new THREE.Vector3(ridgeX, height, length * 0.5).applyQuaternion(quat);
+    const center = new THREE.Vector3(entry[0], entry[1], entry[2]).sub(localEntry);
+    addRamp({ center, yaw, pitch, length, halfWidth, height, side, id }, style, edgeColor);
+  };
+
   const addBooster = ({ pos, radius = 10.5, launchY = 7.5, minForward = 32, dirX = 0, dirZ = -1, color = 0x38d9f5 }) => {
     const vPos = new THREE.Vector3(...pos);
     boosters.push({
@@ -966,234 +982,269 @@ export function buildBelfastMap(scene, textures) {
   };
 
   // =========================================================================
-  // STAGE 1: CAVE HILL & NAPOLEON'S NOSE SUMMIT (Y: 152m -> 124m, Z: +8 to -126)
+  // STAGE 1: CAVE HILL WARM-UP (Y: 162m -> 134m, Z: +8 to -142)
   // =========================================================================
   addPlatform({
-    min: [-12, 150, -10],
-    max: [12, 152, 8],
+    min: [-10, 160, -10],
+    max: [10, 162, 8],
     zoneType: 'start',
     stageId: 1,
-    label: "START • CAVE HILL SUMMIT",
-    sub: 'Drop downhill over Belfast toward Titanic Quarter!',
+    label: 'START • CAVE HILL SUMMIT',
+    sub: 'Warm-up carve downhill past Belfast Castle!',
     color: '#f4d35e',
   });
 
-  addRamp({
-    center: new THREE.Vector3(0, 141.0, -37),
-    yaw: 0,
+  // Ramp 1A: Starts right at (0, 161.5, -13), carves left -> exits around (-6.6, 154, -60)
+  addRampFromEntry({
+    entry: [0, 161.5, -13],
+    yaw: 0.14,
     pitch: -0.15,
-    length: 50,
-    halfWidth: 9.0,
-    height: 9.2,
+    length: 48,
+    halfWidth: 7.8,
+    height: 8.6,
     side: 'both',
     id: 'r1a',
   }, 'gold', 0xf4d35e);
 
-  addRamp({
-    center: new THREE.Vector3(4, 129.0, -94),
-    yaw: -0.05,
+  // 16m diagonal transfer right onto Ramp 1B -> exits around (+11.5, 144, -125)
+  addRampFromEntry({
+    entry: [3.5, 150.0, -76],
+    yaw: -0.16,
     pitch: -0.11,
-    length: 52,
-    halfWidth: 9.2,
-    height: 9.4,
+    length: 50,
+    halfWidth: 7.6,
+    height: 8.5,
     side: 'both',
     id: 'r1b',
   }, 'gold', 0xf4d35e);
 
   // =========================================================================
-  // STAGE 2: VICTORIA SQUARE & BELFAST MURAL (Y: 124m -> 96m, Z: -126 to -266)
+  // STAGE 2: VICTORIA SQUARE DIAGONAL S-TRANSFER (Y: 134m -> 104m, Z: -142 to -304)
   // =========================================================================
   addPlatform({
-    min: [-8, 122, -150],
-    max: [20, 124, -126],
+    min: [2, 132, -166],
+    max: [22, 134, -142],
     zoneType: 'stage',
     stageId: 2,
     label: 'STAGE 2 • VICTORIA SQUARE',
-    sub: 'Carve past the Glass Dome & Belfast Mural',
+    sub: 'Carve hard left, then bank right past the Mural!',
     color: '#ff7b54',
   });
 
-  addRamp({
-    center: new THREE.Vector3(6, 113.0, -177),
-    yaw: 0.06,
-    pitch: -0.14,
-    length: 50,
-    halfWidth: 9.0,
-    height: 9.2,
+  // Ramp 2A: Sharp 14° dive left toward Victoria Square Dome -> exits around (0.2, 126, -215)
+  addRampFromEntry({
+    entry: [12, 133.5, -169],
+    yaw: 0.25,
+    pitch: -0.15,
+    length: 48,
+    halfWidth: 7.2,
+    height: 8.2,
     side: 'both',
     id: 'r2a',
   }, 'coral', 0xff7b54);
 
-  addRamp({
-    center: new THREE.Vector3(8, 101.0, -234),
-    yaw: -0.06,
+  // 19m diagonal air-strafe onto angled catch bank carving hard back right past the Belfast Mural!
+  addRampFromEntry({
+    entry: [-10.0, 118.5, -234],
+    yaw: -0.24,
     pitch: -0.10,
-    length: 52,
-    halfWidth: 9.2,
-    height: 9.4,
+    length: 56,
+    halfWidth: 7.6,
+    height: 8.4,
     side: 'both',
     id: 'r2b',
   }, 'coral', 0xff7b54);
 
   // =========================================================================
-  // STAGE 3: BELFAST CITY HALL & DONEGALL SQ (Y: 96m -> 68m, Z: -266 to -406)
+  // STAGE 3: BELFAST CITY HALL — BIG-AIR LAUNCH (Y: 104m -> 74m, Z: -304 to -486)
   // =========================================================================
   addPlatform({
-    min: [-4, 94, -290],
-    max: [24, 96, -266],
+    min: [0, 102, -328],
+    max: [22, 104, -304],
     zoneType: 'stage',
     stageId: 3,
-    label: 'STAGE 3 • BELFAST CITY HALL',
-    sub: 'Sweep past the verdigris green copper dome',
+    label: 'STAGE 3 • CITY HALL BIG AIR',
+    sub: 'Build speed & launch across the 32m dome chasm!',
     color: '#45e0a8',
   });
 
-  addRamp({
-    center: new THREE.Vector3(10, 85.0, -317),
-    yaw: 0.06,
-    pitch: -0.14,
-    length: 50,
-    halfWidth: 9.0,
-    height: 9.2,
+  // Ramp 3A: Steep downhill speed-builder -> exits around (+3.4, 95, -378)
+  addRampFromEntry({
+    entry: [11, 103.5, -331],
+    yaw: 0.16,
+    pitch: -0.17,
+    length: 48,
+    halfWidth: 7.0,
+    height: 8.2,
     side: 'both',
     id: 'r3a',
   }, 'emerald', 0x45e0a8);
 
-  addRamp({
-    center: new THREE.Vector3(10, 73.0, -374),
-    yaw: -0.05,
-    pitch: -0.10,
-    length: 52,
-    halfWidth: 9.2,
-    height: 9.4,
+  // Big-Air Kicker Ring right at the end of Ramp 3A — flings you across a 32m chasm past City Hall Dome!
+  addBooster({
+    pos: [2, 92.5, -384],
+    radius: 9.5,
+    launchY: 11.5,
+    minForward: 35,
+    dirX: -0.26,
+    dirZ: -0.96,
+    color: 0x45e0a8,
+  });
+
+  // Catch Ramp 3B across the 32m gap, banking right toward Albert Clock -> exits around (+6, 84.5, -468)
+  addRampFromEntry({
+    entry: [-9.5, 92.0, -418],
+    yaw: -0.24,
+    pitch: -0.09,
+    length: 56,
+    halfWidth: 7.6,
+    height: 8.4,
     side: 'both',
     id: 'r3b',
   }, 'emerald', 0x45e0a8);
 
   // =========================================================================
-  // STAGE 4: ALBERT CLOCK & CATHEDRAL QUARTER (Y: 68m -> 40m, Z: -406 to -546)
+  // STAGE 4: ALBERT CLOCK TECHNICAL SWITCHBACK (Y: 74m -> 44m, Z: -486 to -650)
   // =========================================================================
   addPlatform({
-    min: [-4, 66, -430],
-    max: [24, 68, -406],
+    min: [-2, 72, -510],
+    max: [20, 74, -486],
     zoneType: 'stage',
     stageId: 4,
-    label: 'STAGE 4 • ALBERT CLOCK',
-    sub: 'Fly beneath the Cathedral Quarter string lights',
+    label: 'STAGE 4 • ALBERT SWITCHBACK',
+    sub: 'Left bank (D) turning right -> Right bank (A) turning left!',
     color: '#ff9f43',
   });
 
-  addRamp({
-    center: new THREE.Vector3(10, 57.0, -457),
-    yaw: 0.06,
-    pitch: -0.14,
-    length: 50,
-    halfWidth: 9.0,
-    height: 9.2,
-    side: 'both',
+  // Ramp 4A: True bobsled outer bank! Single-sided LEFT slope (hold D!) curving RIGHT -> exits around (+23, 66, -559)
+  addRampFromEntry({
+    entry: [10, 73.5, -513],
+    yaw: -0.26,
+    pitch: -0.15,
+    length: 48,
+    halfWidth: 7.6,
+    height: 8.4,
+    side: 'left',
     id: 'r4a',
   }, 'gold', 0xff9f43);
 
-  addRamp({
-    center: new THREE.Vector3(8, 45.0, -514),
-    yaw: -0.05,
-    pitch: -0.10,
-    length: 52,
-    halfWidth: 9.2,
-    height: 9.4,
-    side: 'both',
+  // 19m diagonal air-strafe onto outer RIGHT bank (hold A!) curving sharply LEFT toward Stage 5!
+  addRampFromEntry({
+    entry: [16.5, 56.5, -575],
+    yaw: 0.26,
+    pitch: -0.04,
+    length: 58,
+    halfWidth: 7.8,
+    height: 8.4,
+    side: 'right',
     id: 'r4b',
   }, 'gold', 0xff9f43);
 
   // =========================================================================
-  // STAGE 5: RIVER LAGAN & THE BIG FISH (Y: 40m -> 16m, Z: -546 to -686)
+  // STAGE 5: RIVER LAGAN & BIG FISH DOUBLE-GAP (Y: 41m -> 14m, Z: -644 to -844)
   // =========================================================================
   addPlatform({
-    min: [-6, 38, -570],
-    max: [22, 40, -546],
+    min: [0, 39, -670],
+    max: [22, 41, -644],
     zoneType: 'stage',
     stageId: 5,
-    label: 'STAGE 5 • RIVER LAGAN',
-    sub: 'Skim past The Big Fish & Obel Tower',
+    label: 'STAGE 5 • LAGAN DOUBLE-GAP',
+    sub: 'Two diagonal river jumps past The Big Fish!',
     color: '#38d9f5',
   });
 
-  addRamp({
-    center: new THREE.Vector3(8, 29.0, -597),
-    yaw: 0.07,
-    pitch: -0.13,
-    length: 50,
-    halfWidth: 9.0,
-    height: 9.2,
+  // Ramp 5A: Fast diagonal dive left across the Lagan -> exits around (+0.6, 34, -715)
+  addRampFromEntry({
+    entry: [11, 40.5, -673],
+    yaw: 0.24,
+    pitch: -0.15,
+    length: 44,
+    halfWidth: 6.8,
+    height: 8.0,
     side: 'both',
     id: 'r5a',
   }, 'cyan', 0x38d9f5);
 
-  addRamp({
-    center: new THREE.Vector3(6, 18.5, -654),
-    yaw: -0.06,
-    pitch: -0.08,
-    length: 52,
-    halfWidth: 9.2,
-    height: 9.4,
+  // Ramp 5B: 20m diagonal river jump onto mid-river island ramp skimming right past The Big Fish -> exits around (+5.7, 26, -774)
+  addRampFromEntry({
+    entry: [-5, 30.0, -734],
+    yaw: -0.26,
+    pitch: -0.09,
+    length: 42,
+    halfWidth: 7.0,
+    height: 8.0,
     side: 'both',
     id: 'r5b',
   }, 'cyan', 0x38d9f5);
 
+  // Ramp 5C: Second diagonal transfer back right onto Stage 6 -> clean launch onto Stage 6 deck!
+  addRampFromEntry({
+    entry: [9.5, 24.5, -788],
+    yaw: 0.03,
+    pitch: -0.05,
+    length: 44,
+    halfWidth: 7.4,
+    height: 8.2,
+    side: 'both',
+    id: 'r5c',
+  }, 'cyan', 0x38d9f5);
+
   // =========================================================================
-  // STAGE 6: SAMSON & GOLIATH -> TITANIC QUARTER FINISH (Y: 16m -> 4m, Z: -686 to -886)
+  // STAGE 6: SAMSON & GOLIATH FINAL GAUNTLET (Y: 14m -> 4m, Z: -844 to -1088)
   // =========================================================================
   addPlatform({
-    min: [-8, 14, -710],
-    max: [20, 16, -686],
+    min: [-2, 12, -868],
+    max: [20, 14, -844],
     zoneType: 'stage',
     stageId: 6,
     label: 'STAGE 6 • SAMSON & GOLIATH',
-    sub: 'Final sprint under the H&W cranes to Titanic Belfast!',
+    sub: 'Slingshot 34m under the H&W cranes to Titanic Belfast!',
     color: '#f4b81b',
   });
 
-  addRamp({
-    center: new THREE.Vector3(6, 6.2, -737),
-    yaw: 0.0,
-    pitch: -0.09,
-    length: 50,
-    halfWidth: 9.2,
-    height: 9.2,
+  // Ramp 6A: Steep angled dive left under Samson crane -> exits around (-1.0, 10, -918)
+  addRampFromEntry({
+    entry: [9, 13.5, -871],
+    yaw: 0.22,
+    pitch: -0.08,
+    length: 48,
+    halfWidth: 7.0,
+    height: 8.0,
     side: 'both',
     id: 'r6a',
   }, 'gold', 0xf4b81b);
 
-  // High-speed Shipyard Turbo Ring between Samson & Goliath!
+  // Diagonal Shipyard Slingshot Ring: hurls you 34m diagonally right under Goliath!
   addBooster({
-    pos: [6, 8.5, -766],
-    radius: 10.0,
-    launchY: 4.5,
-    minForward: 32,
-    dirX: 0,
-    dirZ: -1,
+    pos: [-2, 11.0, -926],
+    radius: 9.5,
+    launchY: 12.8,
+    minForward: 36,
+    dirX: 0.34,
+    dirZ: -0.94,
     color: 0xf4b81b,
   });
 
-  addRamp({
-    center: new THREE.Vector3(6, 2.0, -797),
-    yaw: 0.0,
-    pitch: -0.04,
+  // Catch Ramp 6B across the huge 34m chasm, carving straight under Goliath into Titanic Finish!
+  addRampFromEntry({
+    entry: [9.5, 11.5, -962],
+    yaw: -0.14,
+    pitch: -0.03,
     length: 50,
-    halfWidth: 9.4,
-    height: 9.4,
+    halfWidth: 7.2,
+    height: 8.2,
     side: 'both',
     id: 'r6b',
   }, 'gold', 0xf4b81b);
 
   // FINISH PLATFORM: TITANIC QUARTER SLIPWAY (Sea Level Waterfront!)
   addPlatform({
-    min: [-18, 1, -886],
-    max: [30, 4, -826],
+    min: [-12, 1, -1088],
+    max: [36, 4, -1024],
     zoneType: 'finish',
     stageId: 7,
     label: '🏁 FINISH • TITANIC QUARTER',
-    sub: 'MAP COMPLETE! Turn around to see the descent from Cave Hill • Press R to race again',
+    sub: 'MAP COMPLETE! Turn around to see the full descent • Press R to race again',
     color: '#ffd700',
   });
 
@@ -1223,31 +1274,32 @@ export function buildBelfastMap(scene, textures) {
     scene.add(m);
   };
 
-  addFinishBarrier([-18, 4, -888], [30, 15, -885.2], wallMat);
-  addFinishBarrier([-18.8, 4, -886], [-17.2, 10, -826], wallMat);
-  addFinishBarrier([29.2, 4, -886], [30.8, 10, -826], wallMat);
+  addFinishBarrier([-12, 4, -1090], [36, 16, -1087.2], wallMat);
+  addFinishBarrier([-12.8, 4, -1088], [-11.2, 10, -1030], wallMat);
+  addFinishBarrier([35.2, 4, -1088], [36.8, 10, -1030], wallMat);
 
   const archLeft = new THREE.Mesh(new THREE.BoxGeometry(1.4, 12, 1.4), goldRailMat);
-  archLeft.position.set(-8, 10, -828);
+  archLeft.position.set(-2, 10, -1032);
   scene.add(archLeft);
   const archRight = new THREE.Mesh(new THREE.BoxGeometry(1.4, 12, 1.4), goldRailMat);
-  archRight.position.set(20, 10, -828);
+  archRight.position.set(26, 10, -1032);
   scene.add(archRight);
   const archTop = new THREE.Mesh(new THREE.BoxGeometry(29.4, 1.4, 1.4), goldRailMat);
-  archTop.position.set(6, 16, -828);
+  archTop.position.set(12, 16, -1032);
   scene.add(archTop);
 
-  // Subtle floating guide beacons over ramp transitions
-  const beaconMat = new THREE.MeshBasicMaterial({ color: 0xf4b81b, transparent: true, opacity: 0.72 });
+  // Floating directional guide beacons marking the diagonal air-strafe lines!
+  const beaconMat = new THREE.MeshBasicMaterial({ color: 0xf4b81b, transparent: true, opacity: 0.78 });
   const guideCoords = [
-    [2, 141, -65], [5, 130, -122],
-    [7, 113, -205], [9, 102, -262],
-    [10, 85, -345], [10, 74, -402],
-    [9, 57, -485], [8, 46, -542],
-    [7, 29, -625], [6, 21, -682],
+    [-2, 152, -68], [12, 140, -134],
+    [-2, 124, -225], [10, 110, -295],
+    [-4, 95, -400], [8, 80, -478],
+    [22, 64, -568], [12, 50, -642],
+    [-2, 35, -728], [8, 25, -786], [9, 21, -844],
+    [4, 15, -944], [14, 9, -1022],
   ];
   guideCoords.forEach(([gx, gy, gz]) => {
-    const chev = new THREE.Mesh(new THREE.OctahedronGeometry(0.9, 0), beaconMat);
+    const chev = new THREE.Mesh(new THREE.OctahedronGeometry(0.95, 0), beaconMat);
     chev.position.set(gx, gy, gz);
     chev.scale.set(1.2, 0.7, 2.0);
     scene.add(chev);
@@ -1263,9 +1315,9 @@ export function buildBelfastMap(scene, textures) {
     transparent: true,
     opacity: 0.92,
   });
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(1600, 2000), waterMat);
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(1800, 2400), waterMat);
   water.rotation.x = -Math.PI * 0.5;
-  water.position.set(0, -6.0, -450);
+  water.position.set(0, -6.0, -580);
   water.receiveShadow = true;
   scene.add(water);
 
