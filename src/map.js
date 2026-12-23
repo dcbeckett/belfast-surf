@@ -994,10 +994,10 @@ export function buildBelfastMap(scene, textures) {
     color: '#f4d35e',
   });
 
-  // Ramp 1A: Starts right at (0, 161.5, -13), carves left -> exits around (-6.6, 154, -60)
+  // Ramp 1A: Starts right off Start Platform at (0, 161.2, -11.5), carves gently left -> exits around (-3.8, 154, -59)
   addRampFromEntry({
-    entry: [0, 161.5, -13],
-    yaw: 0.14,
+    entry: [0, 161.2, -11.5],
+    yaw: 0.08,
     pitch: -0.15,
     length: 48,
     halfWidth: 7.8,
@@ -1006,12 +1006,12 @@ export function buildBelfastMap(scene, textures) {
     id: 'r1a',
   }, 'gold', 0xf4d35e);
 
-  // 16m diagonal transfer right onto Ramp 1B -> exits around (+11.5, 144, -125)
+  // Clean 10m diagonal transfer right onto Ramp 1B -> exits around (+9.5, 145, -119)
   addRampFromEntry({
-    entry: [3.5, 150.0, -76],
+    entry: [-0.5, 151.0, -69],
     yaw: -0.16,
     pitch: -0.11,
-    length: 50,
+    length: 52,
     halfWidth: 7.6,
     height: 8.5,
     side: 'both',
@@ -1019,11 +1019,11 @@ export function buildBelfastMap(scene, textures) {
   }, 'gold', 0xf4d35e);
 
   // =========================================================================
-  // STAGE 2: VICTORIA SQUARE DIAGONAL S-TRANSFER (Y: 134m -> 104m, Z: -142 to -304)
+  // STAGE 2: VICTORIA SQUARE DIAGONAL S-TRANSFER (Y: 134m -> 104m, Z: -138 to -304)
   // =========================================================================
   addPlatform({
     min: [2, 132, -166],
-    max: [22, 134, -142],
+    max: [22, 134, -138],
     zoneType: 'stage',
     stageId: 2,
     label: 'STAGE 2 • VICTORIA SQUARE',
@@ -1031,9 +1031,9 @@ export function buildBelfastMap(scene, textures) {
     color: '#ff7b54',
   });
 
-  // Ramp 2A: Sharp 14° dive left toward Victoria Square Dome -> exits around (0.2, 126, -215)
+  // Ramp 2A: Sharp 14° dive left toward Victoria Square Dome -> exits around (0.2, 126, -214)
   addRampFromEntry({
-    entry: [12, 133.5, -169],
+    entry: [12, 133.2, -167.5],
     yaw: 0.25,
     pitch: -0.15,
     length: 48,
@@ -1068,9 +1068,9 @@ export function buildBelfastMap(scene, textures) {
     color: '#45e0a8',
   });
 
-  // Ramp 3A: Steep downhill speed-builder -> exits around (+3.4, 95, -378)
+  // Ramp 3A: Steep downhill speed-builder -> exits around (+3.4, 95, -377)
   addRampFromEntry({
-    entry: [11, 103.5, -331],
+    entry: [11, 103.2, -329.5],
     yaw: 0.16,
     pitch: -0.17,
     length: 48,
@@ -1116,9 +1116,9 @@ export function buildBelfastMap(scene, textures) {
     color: '#ff9f43',
   });
 
-  // Ramp 4A: True bobsled outer bank! Single-sided LEFT slope (hold D!) curving RIGHT -> exits around (+23, 66, -559)
+  // Ramp 4A: True bobsled outer bank! Single-sided LEFT slope (hold D!) curving RIGHT -> exits around (+23, 66, -558)
   addRampFromEntry({
-    entry: [10, 73.5, -513],
+    entry: [10, 73.2, -511.5],
     yaw: -0.26,
     pitch: -0.15,
     length: 48,
@@ -1153,9 +1153,9 @@ export function buildBelfastMap(scene, textures) {
     color: '#38d9f5',
   });
 
-  // Ramp 5A: Fast diagonal dive left across the Lagan -> exits around (+0.6, 34, -715)
+  // Ramp 5A: Fast diagonal dive left across the Lagan -> exits around (+0.6, 34, -714)
   addRampFromEntry({
-    entry: [11, 40.5, -673],
+    entry: [11, 40.2, -671.5],
     yaw: 0.24,
     pitch: -0.15,
     length: 44,
@@ -1165,11 +1165,11 @@ export function buildBelfastMap(scene, textures) {
     id: 'r5a',
   }, 'cyan', 0x38d9f5);
 
-  // Ramp 5B: 20m diagonal river jump onto mid-river island ramp skimming right past The Big Fish -> exits around (+5.7, 26, -774)
+  // Ramp 5B: Diagonal river jump onto mid-river island ramp skimming right past The Big Fish -> exits around (+5.7, 27, -774)
   addRampFromEntry({
-    entry: [-5, 30.0, -734],
-    yaw: -0.26,
-    pitch: -0.09,
+    entry: [-4.5, 30.2, -733],
+    yaw: -0.25,
+    pitch: -0.07,
     length: 42,
     halfWidth: 7.0,
     height: 8.0,
@@ -1177,12 +1177,12 @@ export function buildBelfastMap(scene, textures) {
     id: 'r5b',
   }, 'cyan', 0x38d9f5);
 
-  // Ramp 5C: Second diagonal transfer back right onto Stage 6 -> clean launch onto Stage 6 deck!
+  // Ramp 5C: Crisp 9m transfer after The Big Fish -> glides cleanly onto Stage 6 deck!
   addRampFromEntry({
-    entry: [9.5, 24.5, -788],
-    yaw: 0.03,
-    pitch: -0.05,
-    length: 44,
+    entry: [7.0, 22.8, -783],
+    yaw: 0.0,
+    pitch: -0.06,
+    length: 46,
     halfWidth: 7.4,
     height: 8.2,
     side: 'both',
@@ -1190,11 +1190,11 @@ export function buildBelfastMap(scene, textures) {
   }, 'cyan', 0x38d9f5);
 
   // =========================================================================
-  // STAGE 6: SAMSON & GOLIATH FINAL GAUNTLET (Y: 14m -> 4m, Z: -844 to -1088)
+  // STAGE 6: SAMSON & GOLIATH FINAL GAUNTLET (Y: 14m -> 4m, Z: -840 to -1088)
   // =========================================================================
   addPlatform({
     min: [-2, 12, -868],
-    max: [20, 14, -844],
+    max: [20, 14, -840],
     zoneType: 'stage',
     stageId: 6,
     label: 'STAGE 6 • SAMSON & GOLIATH',
@@ -1202,9 +1202,9 @@ export function buildBelfastMap(scene, textures) {
     color: '#f4b81b',
   });
 
-  // Ramp 6A: Steep angled dive left under Samson crane -> exits around (-1.0, 10, -918)
+  // Ramp 6A: Steep angled dive left under Samson crane -> exits around (-1.0, 10, -917)
   addRampFromEntry({
-    entry: [9, 13.5, -871],
+    entry: [9, 13.2, -869.5],
     yaw: 0.22,
     pitch: -0.08,
     length: 48,
