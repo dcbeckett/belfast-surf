@@ -223,7 +223,7 @@ const state = {
   touchPref: 'auto', // 'auto' | 'on' | 'off'
   touchMode: isLikelyTouchDevice,
   sensitivity: 1.0,
-  weatherIndex: 1,
+  weatherIndex: 0,
   showGhost: true,
   currentStage: 1,
   highestStageThisRun: 1,
@@ -801,7 +801,7 @@ let accumulator = 0;
 let lastFrameTime = performance.now();
 
 restartFullRun(false);
-applyWeather(1);
+applyWeather(0);
 applyDifficulty('smooth');
 updateTouchMode();
 

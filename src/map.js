@@ -1257,7 +1257,7 @@ export function buildBelfastMap(scene, textures) {
   // RIVER LAGAN / BELFAST LOUGH WATER SURFACE & ALL LANDMARKS
   // =========================================================================
   const waterMat = new THREE.MeshStandardMaterial({
-    color: 0x1a3547,
+    color: 0x194766,
     roughness: 0.22,
     metalness: 0.65,
     transparent: true,
@@ -1294,7 +1294,7 @@ export function buildBelfastMap(scene, textures) {
     opacity: 0.55,
   });
   const rainPoints = new THREE.Points(rainGeom, rainMat);
-  rainPoints.visible = true;
+  rainPoints.visible = false;
   scene.add(rainPoints);
 
   return {
