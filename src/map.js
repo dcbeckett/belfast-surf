@@ -408,47 +408,75 @@ function createTitanicBelfast(textures) {
 }
 
 /**
- * Build The Big Fish (Salmon of Knowledge) on Donegall Quay
+ * Build The Big Fish (Salmon of Knowledge) on Donegall Quay.
+ * Local space: Head at +Z (lifted slightly), Flared tail at -Z, angled toward the approaching surfer.
  */
 function createBigFish(textures) {
   const group = new THREE.Group();
-  group.position.set(-23, -1.2, -214);
-  group.rotation.y = 0.42;
+  group.position.set(-25, -1.2, -214);
+  // 3/4 profile facing toward the surfer approaching from Stage 2 (+X, +Z)
+  group.rotation.y = 0.55;
 
   const fishMat = new THREE.MeshStandardMaterial({
     map: textures.bigFishMosaic,
     roughness: 0.28,
     metalness: 0.15,
   });
+  const finMat = new THREE.MeshStandardMaterial({
+    color: 0x2a74b8,
+    roughness: 0.35,
+    metalness: 0.2,
+  });
 
   // Plinth on river embankment
   const plinth = new THREE.Mesh(
-    new THREE.BoxGeometry(14, 3, 24),
+    new THREE.BoxGeometry(12, 3, 24),
     new THREE.MeshStandardMaterial({ color: 0x4b5563, roughness: 0.85 })
   );
   plinth.position.set(0, -2.5, 0);
   group.add(plinth);
 
-  // Curved salmon body
-  const body = new THREE.Mesh(new THREE.SphereGeometry(4.2, 20, 14), fishMat);
-  body.scale.set(0.75, 1.05, 2.55);
-  body.position.set(0, 4.2, 0);
-  body.rotation.x = -0.15;
+  // Sleek salmon body (head at +Z lifted slightly, tail tapering toward -Z)
+  const body = new THREE.Mesh(new THREE.SphereGeometry(4.2, 22, 16), fishMat);
+  body.scale.set(0.68, 1.0, 2.55);
+  body.position.set(0, 4.4, 0);
+  body.rotation.x = -0.14;
   group.add(body);
 
-  // Tail fin
-  const tail = new THREE.Mesh(new THREE.ConeGeometry(3.4, 5.5, 4), fishMat);
-  tail.scale.set(0.35, 1, 1);
-  tail.position.set(0, 5.4, 10.5);
-  tail.rotation.x = Math.PI * 0.55;
+  // Flared tail fin at -Z (narrow cone apex plugs into body at +Z; wide fan flares out at -Z)
+  const tail = new THREE.Mesh(new THREE.ConeGeometry(3.8, 5.8, 4), finMat);
+  tail.scale.set(0.24, 1, 1);
+  tail.position.set(0, 3.3, -11.4);
+  tail.rotation.x = Math.PI * 0.52;
   group.add(tail);
 
-  // Dorsal fin
-  const dorsal = new THREE.Mesh(new THREE.ConeGeometry(1.6, 3.2, 4), fishMat);
-  dorsal.scale.set(0.3, 1, 1.4);
-  dorsal.position.set(0, 8.2, 0.5);
-  dorsal.rotation.x = -0.35;
+  // Swept-back dorsal fin (tilted back toward -Z tail)
+  const dorsal = new THREE.Mesh(new THREE.ConeGeometry(1.7, 3.4, 4), finMat);
+  dorsal.scale.set(0.26, 1, 1.5);
+  dorsal.position.set(0, 8.6, -0.8);
+  dorsal.rotation.x = -0.45;
   group.add(dorsal);
+
+  // Pectoral side fins sweeping gently back toward tail
+  [-1, 1].forEach((side) => {
+    const pec = new THREE.Mesh(new THREE.ConeGeometry(1.3, 3.2, 4), finMat);
+    pec.scale.set(0.25, 1, 1.1);
+    pec.position.set(side * 2.6, 3.4, 2.6);
+    pec.rotation.set(-0.6, side * 0.25, -side * 0.95);
+    group.add(pec);
+  });
+
+  // Ceramic mosaic eyes on both sides of the head (+Z)
+  const eyeWhiteMat = new THREE.MeshBasicMaterial({ color: 0xf6f9fc });
+  const eyePupilMat = new THREE.MeshBasicMaterial({ color: 0x0f1a28 });
+  [-1, 1].forEach((side) => {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.62, 12, 10), eyeWhiteMat);
+    eye.position.set(side * 2.05, 6.2, 6.8);
+    group.add(eye);
+    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.36, 10, 8), eyePupilMat);
+    pupil.position.set(side * 2.38, 6.22, 7.05);
+    group.add(pupil);
+  });
 
   return group;
 }
